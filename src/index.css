@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+/* ===== CRYPTOVERSE 2026 PREMIUM THEME ===== */
+:root {
+    --bg-primary: #000000;
+    --bg-secondary: #050505;
+    --bg-card: #0a0a0a;
+    --bg-card-hover: #121212;
+    --bg-surface: #0f0f0f;
+
+    /* Neon Accents */
+    --accent: #00f2ea;
+    /* Cyber Cyan */
+    --accent-light: #4fffff;
+    --accent-purple: #7000ff;
+    /* Electric Purple */
+    --accent-glow: rgba(0, 242, 234, 0.15);
+
+    /* Gradients */
+    --accent-gradient: linear-gradient(135deg, #00f2ea 0%, #00f2ea 100%);
+    --card-gradient: linear-gradient(180deg, rgba(20, 20, 20, 0.9) 0%, rgba(10, 10, 10, 0.95) 100%);
+
+    /* Indicators */
+    --green: #00ff9d;
+    --green-glow: rgba(0, 255, 157, 0.2);
+    --red: #ff0055;
+    --red-glow: rgba(255, 0, 85, 0.2);
+
+    /* Typography */
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+
+    /* Borders & Glass */
+    --border: rgba(255, 255, 255, 0.08);
+    --border-accent: rgba(0, 242, 234, 0.5);
+    --glass-bg: rgba(10, 10, 10, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --shadow-glow: 0 0 20px rgba(0, 242, 234, 0.1);
+}
+
+body {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    /* Modern tech font assumption, fallback to Inter */
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    background-image:
+        radial-gradient(circle at 15% 50%, rgba(112, 0, 255, 0.08), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(0, 242, 234, 0.05), transparent 25%);
+    background-attachment: fixed;
+}
+
+/* Custom Premium Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 3px;
+    border: 1px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* Premium Glass Card */
+.glass-card {
+    background: var(--card-gradient);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Shine effect on hover */
+.glass-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.03) 0%,
+            rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px) scale(1.01);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.6),
+        0 0 20px rgba(112, 0, 255, 0.1);
+}
+
+.glass-card-sm {
+    background: rgba(15, 15, 15, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+}
+
+/* Glow Hover Utility */
+.glow-hover {
+    transition: all 0.3s ease;
+}
+
+.glow-hover:hover {
+    box-shadow: 0 0 15px var(--accent-glow);
+    border-color: var(--accent);
+}
+
+/* Premium Gradient Text */
+.gradient-text {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(0, 242, 234, 0.3);
+}
+
+/* Animations */
+.page-enter {
+    animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Override Ant Design colors for dark theme */
+.ant-typography {
+    color: var(--text-primary) !important;
+}
+
+/* Responsive Grid Helper */
+.crypto-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .crypto-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .crypto-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1280px) {
+    .crypto-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}

@@ -1,0 +1,11 @@
+/* Override Ant Design for dark theme */
+.ant-typography {
+    color: inherit !important;
+}
+
+.ant-select-selector,
+.ant-select-dropdown {
+    background: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border) !important;
+}
