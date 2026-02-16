@@ -1,4 +1,5 @@
 # Cryptoverse
+<img width="1926" height="975" alt="image" src="https://github.com/user-attachments/assets/fca82f75-6492-4284-9a38-f137fe5277e5" />
 
 # 🚀 Crypto Dashboard Project
 
