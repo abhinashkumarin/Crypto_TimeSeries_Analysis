@@ -12,7 +12,7 @@ const News = ({ simplified }) => {
 
   if (isFetching) return <div className="flex justify-center items-center py-20"><div className="w-8 h-8 rounded-full animate-spin" style={{ border: '3px solid var(--border)', borderTopColor: 'var(--accent)' }}></div></div>;
   if (error) return <div className="text-center py-10" style={{ color: 'var(--red)' }}>Failed to load news. Invalid API Key or limit reached.</div>;
-  if (!cryptoNews?.bing_data) return <div className="text-center py-10" style={{ color: 'var(--text-muted)' }}>No news available at the moment.</div>;
+  if (!cryptoNews?.results) return <div className="text-center py-10" style={{ color: 'var(--text-muted)' }}>No news available at the moment.</div>;
 
   return (
     <div className="w-full">
@@ -47,18 +47,18 @@ const News = ({ simplified }) => {
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-        {cryptoNews.bing_data?.filter(news => news.link || news.url).map((news, i) => (
+        {cryptoNews.results?.filter(news => news.link).slice(0, simplified ? 6 : 12).map((news, i) => (
           <a
-            href={news.link || news.url}
+            href={news.link}
             target="_blank"
             rel="noopener noreferrer"
-            key={`${news.link || news.url}-${i}`}
+            key={`${news.article_id || i}`}
             className="glass-card glow-hover overflow-hidden flex flex-col no-underline group"
           >
             {/* Image */}
             <div className="relative h-40 sm:h-44 overflow-hidden">
               <img
-                src={news.images?.[0] || demoImage}
+                src={news.image_url || demoImage}
                 alt="news"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 onError={(e) => { e.target.src = demoImage; }}
@@ -78,18 +78,18 @@ const News = ({ simplified }) => {
                 className="text-xs sm:text-sm mb-4 line-clamp-2 flex-1 leading-relaxed"
                 style={{ color: 'var(--text-secondary)' }}
               >
-                {news.snippet}
+                {news.description || 'No description available for this article.'}
               </p>
               <div className="flex justify-between items-center pt-3" style={{ borderTop: '1px solid var(--border)' }}>
                 <div className="flex items-center gap-2">
                   <img
-                    src={`https://www.google.com/s2/favicons?domain=${news.displayed_link || new URL(news.link || news.url).hostname}&sz=32`}
+                    src={news.source_icon || `https://www.google.com/s2/favicons?domain=${new URL(news.link).hostname}&sz=32`}
                     alt="provider"
                     className="w-4 h-4 rounded-full"
                     onError={(e) => { e.target.style.display = 'none'; }}
                   />
                   <span className="text-xs font-medium truncate max-w-[120px]" style={{ color: 'var(--text-muted)' }}>
-                    {news.displayed_link || new URL(news.link || news.url).hostname.replace('www.', '')}
+                    {news.source_id || new URL(news.link).hostname.replace('www.', '')}
                   </span>
                 </div>
                 <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'var(--accent-glow)', color: 'var(--accent-light)' }}>

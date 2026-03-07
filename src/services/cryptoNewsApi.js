@@ -1,20 +1,20 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
-const baseUrl = 'https://api.scrapingdog.com';
+const baseUrl = 'https://newsdata.io/api/1';
 
-const createRequest = (url) => ({ url, params: { api_key: import.meta.env.VITE_APP_NEWS_API_KEY } });
+const createRequest = (url) => ({ url, params: { apikey: import.meta.env.VITE_APP_NEWS_API_KEY } });
 
 export const cryptoNewsApi = createApi({
   reducerPath: 'cryptoNewsApi',
   baseQuery: fetchBaseQuery({ baseUrl }),
   endpoints: (builder) => ({
     getCryptoNews: builder.query({
-      query: ({ newsCategory, count }) => ({
-        url: '/bing/search',
+      query: ({ newsCategory }) => ({
+        url: '/latest',
         params: {
-          api_key: import.meta.env.VITE_APP_NEWS_API_KEY,
-          query: newsCategory,
-          count
+          apikey: import.meta.env.VITE_APP_NEWS_API_KEY,
+          q: newsCategory === 'Cryptocurrency' ? 'cryptocurrency OR crypto' : newsCategory,
+          language: 'en'
         }
       }),
     }),
