@@ -10,7 +10,7 @@ export const cryptoNewsApi = createApi({
   endpoints: (builder) => ({
     getCryptoNews: builder.query({
       query: ({ newsCategory }) => ({
-        url: '/latest',
+        url: '/crypto',
         params: {
           apikey: import.meta.env.VITE_APP_NEWS_API_KEY,
           q: newsCategory === 'Cryptocurrency' ? 'cryptocurrency OR crypto' : newsCategory,
