@@ -17,7 +17,7 @@ const App = () => {
 
     const timer = setTimeout(() => {
       setShowLoader(false);
-    }, 3000); // 3 seconds loader for every page
+    }, 4000); // 4 seconds loader for every page
 
     return () => clearTimeout(timer);
   }, [location.pathname]);

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import millify from 'millify';
-import Loader from './Loader';
+
 
 const Exchanges = () => {
   const [exchanges, setExchanges] = useState([]);
@@ -24,7 +24,7 @@ const Exchanges = () => {
     fetchExchanges();
   }, []);
 
-  if (loading) return <Loader />;
+  if (loading) return <div className="flex justify-center items-center py-20"><div className="w-8 h-8 rounded-full animate-spin" style={{ border: '3px solid var(--border)', borderTopColor: 'var(--accent)' }}></div></div>;
 
   if (error) {
     return (

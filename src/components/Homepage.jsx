@@ -18,11 +18,11 @@ const Homepage = () => {
   const topLosers = sortedByChange.slice(-3).reverse();
 
   const stats = [
-    { title: 'Total Cryptos', value: globalStats?.total?.toLocaleString(), icon: '🪙' },
-    { title: 'Total Exchanges', value: millify(globalStats?.totalExchanges || 0), icon: '🏦' },
-    { title: 'Market Cap', value: `$${millify(globalStats?.totalMarketCap || 0)}`, icon: '📊' },
-    { title: '24h Volume', value: `$${millify(globalStats?.total24hVolume || 0)}`, icon: '📈' },
-    { title: 'Total Markets', value: millify(globalStats?.totalMarkets || 0), icon: '🌐' },
+    { title: 'Total Cryptos', value: globalStats?.total ? globalStats.total.toLocaleString() : 'N/A', icon: '🪙' },
+    { title: 'Total Exchanges', value: globalStats?.totalExchanges ? millify(globalStats.totalExchanges) : 'N/A', icon: '🏦' },
+    { title: 'Market Cap', value: globalStats?.totalMarketCap ? `$${millify(globalStats.totalMarketCap)}` : 'N/A', icon: '📊' },
+    { title: '24h Volume', value: globalStats?.total24hVolume ? `$${millify(globalStats.total24hVolume)}` : 'N/A', icon: '📈' },
+    { title: 'Total Markets', value: globalStats?.totalMarkets ? millify(globalStats.totalMarkets) : 'N/A', icon: '🌐' },
   ];
 
   return (

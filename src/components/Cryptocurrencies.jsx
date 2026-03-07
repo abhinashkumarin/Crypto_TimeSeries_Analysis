@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import millify from "millify";
 import { Link } from "react-router-dom";
 import { useGetCryptosQuery } from "../services/cryptoApi";
-import Loader from "./Loader";
+
 
 const Cryptocurrencies = ({ simplified }) => {
   const count = simplified ? 10 : 100;
@@ -19,7 +19,7 @@ const Cryptocurrencies = ({ simplified }) => {
     }
   }, [cryptosList, searchTerm]);
 
-  if (isFetching) return <Loader />;
+  if (isFetching) return <div className="flex justify-center items-center py-20"><div className="w-8 h-8 rounded-full animate-spin" style={{ border: '3px solid var(--border)', borderTopColor: 'var(--accent)' }}></div></div>;
 
   return (
     <div>
