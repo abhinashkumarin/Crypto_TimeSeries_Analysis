@@ -1,15 +1,37 @@
 # Crypto_TimeSeries_Analysis
 
-<img width="1926" height="975" alt="image" src="https://github.com/user-attachments/assets/fca82f75-6492-4284-9a38-f137fe5277e5" />
+<div align="center">
+  <img src="https://raw.githubusercontent.com/abhinashkumarin/Crypto_TimeSeries_Analysis/main/src/assets/image.png" alt="CryptoTimeSeries Analysis Banner" width="100%" style="border-radius: 12px; border: 1px solid #30363d;">
+
+  <br />
+  <br />
+
+  ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+  ![Redux](https://img.shields.io/badge/Redux-593D88?style=for-the-badge&logo=redux&logoColor=white)
+  ![AntDesign](https://img.shields.io/badge/-AntDesign-%230170FE?style=for-the-badge&logo=ant-design&logoColor=white)
+  ![ChartJS](https://img.shields.io/badge/Chart.js-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white)
+  ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+  ![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)
+
+  <p align="center">
+    <strong>A high-performance Cryptocurrency intelligence platform providing real-time market data, trend analysis, and global news integration.</strong>
+  </p>
+</div>
+
+---
 
 # 🚀 Crypto Dashboard Project
 
 A React-based cryptocurrency dashboard that integrates multiple APIs to provide:
 
-- 📊 Live cryptocurrency market data
-- 📈 Historical price charts
-- 📰 Latest crypto news
-- 🔎 Bing-based search and video results
+## ⚡ Key Features
+
+* **📊 Live Market Data:** Track real-time prices, market cap, and daily changes for top 50+ cryptocurrencies.
+* **📈 Interactive Analytics:** Visualize historical price data with dynamic time-series charts (3h, 24h, 7d, 30d, 1y, 5y).
+* **📰 Global News Feed:** Integrated Bing News API to fetch the most relevant and trending crypto headlines.
+* **🎥 Video Insights:** Discover educational content and market tutorials via integrated video search.
+* **🔎 Deep Search:** Context-aware search functionality to find specific coins and web insights instantly.
+* **📱 Aesthetic UI:** Built with **Ant Design** for a professional, responsive, and user-friendly experience.
 
 ---
 
@@ -20,6 +42,13 @@ This project is a comprehensive cryptocurrency dashboard designed to deliver rea
 The dashboard is built using React and integrates powerful APIs to ensure dynamic and real-time data visualization.
 
 # 📡 APIs Used
+
+| API Name | Purpose | Data Provided |
+| :--- | :--- | :--- |
+| **CoinRanking** | Core Market Data | Prices, Rankings, Stats, History |
+| **Bing News** | Information Flow | Latest Headlines, Source, Timestamps |
+| **Bing Search** | Web Context | Related Queries, Web Results |
+| **Bing Video** | Media Integration | Tutorials, News Clips, Trends |
 
 ## 1️⃣ CoinRanking API (via RapidAPI)
 
@@ -104,53 +133,41 @@ REST APIs
 📱 Responsive UI design
 ⚙️ Installation & Setup
 1️⃣ Clone the Repository
-git clone https://github.com/your-username/Crypto_TimeSeries_Analysis.git
+git clone [https://github.com/abhinashkumarin/Crypto_TimeSeries_Analysis.git](https://github.com/abhinashkumarin/Crypto_TimeSeries_Analysis.git)
 cd Crypto_TimeSeries_Analysis
-2️⃣ Install Dependencies
+🛠️ Installation & Setup
+1. Clone the Repository
+Bash
+git clone [https://github.com/abhinashkumarin/Crypto_TimeSeries_Analysis.git](https://github.com/abhinashkumarin/Crypto_TimeSeries_Analysis.git)
+cd Crypto_TimeSeries_Analysis
+2. Install Dependencies
+Bash
 npm install
-3️⃣ Setup Environment Variables
+3. Setup Environment Variables
+Create a .env file in the root directory and add your RapidAPI key:
 
-Create a .env file in the root directory and add:
+Code snippet
+VITE_APP_RAPIDAPI_KEY=your_api_key_here
+4. Run the Project
+Bash
+npm run dev
+The app will be live at http://localhost:1573
 
-REACT_APP_RAPIDAPI_KEY=your_api_key_here
-4️⃣ Run the Project
-npm start
+## 📂 Project Structure
 
-The app will run on:
-
-http://localhost:1573
-
-# 📁 Project Structure
-
+```text
 Cryptoverse/
-│
-├── node_modules/ # Installed dependencies
-├── public/ # Static assets
-├── src/ # Main source code
-│ │
-│ ├── app/ # Redux store & configuration
-│ ├── assets/ # Images, icons, and static files
-│ ├── components/ # Reusable UI components
-│ ├── images/ # Project images
-│ ├── services/ # API integration & data fetching
-│ │
-│ ├── App.jsx # Main application component
-│ ├── App.css # App styles
-│ ├── index.css # Global styles
-│ └── main.jsx # Entry point
-│
-├── .env # Environment variables
-├── .env.example # Example env file
-├── .gitignore # Git ignored files
-├── api_response.json # API sample response
-├── api_response_utf8.json # UTF-8 API response
-├── newsdata.json # News sample data
-├── eslint.config.js # ESLint configuration
-├── index.html # Main HTML file
-├── package.json # Project dependencies
-├── package-lock.json # Dependency lock file
-├── vite.config.js # Vite configuration
-└── README.md # Project documentation
+├── 📁 public/          # Static assets
+├── 📁 src/
+│   ├── 📁 app/         # Redux store & RTK Query configuration
+│   ├── 📁 components/  # Reusable UI components (Navbar, Sidebar, etc.)
+│   ├── 📁 services/    # API integration & Data fetching logic
+│   ├── 📁 assets/      # Branding & local images
+│   ├── 📄 App.jsx      # Main routing & application shell
+│   └── 📄 main.jsx     # Vite entry point
+├── 📄 .env.example     # Template for environment variables
+├── 📄 vite.config.js   # Vite build configuration
+└── 📄 package.json     # Project dependencies & scripts
 📷 Screenshots
 
 Add screenshots here to showcase:
