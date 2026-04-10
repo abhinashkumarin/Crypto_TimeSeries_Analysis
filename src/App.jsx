@@ -44,8 +44,8 @@ const App = () => {
         <div className="max-w-350 mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="text-center md:text-left">
-              <h3 className="text-lg font-bold gradient-text mb-1">Cryptoverse</h3>
-              <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>© 2026 Cryptoverse Inc. All rights reserved.</p>
+              <h3 className="text-lg font-bold gradient-text mb-1">Crypto_TimeSeries_Analysis</h3>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>© 2026 Crypto_TimeSeries_Analysis Inc. All rights reserved.</p>
             </div>
             <div className="flex gap-6">
               <Link to="/" className="text-sm font-medium hover:opacity-100 transition-opacity" style={{ color: 'var(--text-secondary)' }}>Home</Link>

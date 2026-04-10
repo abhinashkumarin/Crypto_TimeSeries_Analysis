@@ -54,7 +54,7 @@ const Navbar = () => {
                 <img src={logo} alt="logo" />
               </div>
               <span className="text-lg font-bold gradient-text hidden sm:inline">
-                Cryptoverse
+                Crypto_TimeSeries_Analysis
               </span>
             </Link>
 

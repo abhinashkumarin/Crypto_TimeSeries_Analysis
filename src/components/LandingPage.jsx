@@ -104,7 +104,7 @@ const LandingPage = ({ onEnter }) => {
         });
     };
 
-    const titleText = 'CRYPTOVERSE';
+    const titleText = 'Crypto_TimeSeries_Analysis';
     const letters = titleText.split('');
 
     const stats = [
@@ -257,7 +257,7 @@ const LandingPage = ({ onEnter }) => {
 
             {/* Footer */}
             <div className="landing-footer">
-                <p>© 2026 Cryptoverse. Built for the future of finance.</p>
+                <p>© 2026 Crypto_TimeSeries_Analysis. Built for the future of finance.</p>
             </div>
         </div>
     );
